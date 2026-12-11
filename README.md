@@ -93,9 +93,9 @@ Copyright (c) 2026 Gorstaks. All rights reserved.
 
 ## Release and build dependencies
 
-- **Dependencies:** .NET SDK 10.0 and the locked NuGet dependencies (`packages.lock.json`). GitHub Actions builds Windows x64, Linux x64 and macOS ARM64 desktop artifacts and runs the test project. The Android AAB workflow additionally needs its configured Android SDK/JDK. Signing credentials are optional for unsigned artifacts.
+- **Dependencies:** .NET SDK 10.0 and the locked NuGet dependencies (`packages.lock.json`). Desktop release targets are Windows x64, Linux x64 and macOS ARM64; Android AAB packaging additionally needs an Android SDK and JDK. Run the test project before publishing. Signing credentials are optional for unsigned artifacts.
 - **Version:** set the release version in `Directory.Build.props` and use a matching `v<MAJOR.MINOR.PATCH>` tag.
-- **Build:** run `installer/build.ps1` from PowerShell on Windows for desktop packaging; use the platform workflows for Linux/macOS packages. Restore must use locked mode.
+- **Build:** run `installer/build.ps1` from PowerShell on Windows for desktop packaging; use the platform's .NET SDK and packaging tools for Linux/macOS artifacts. Restore must use locked mode.
 - **Publish manually:** build each target platform, then authenticate `gh` with `gh auth login` and create the release with `gh release create v<VERSION> <artifact paths...> --title "Behavedr <VERSION>" --generate-notes`. You can also create the matching tag/release in GitHub and upload the artifacts there. The GitHub Actions workflows were removed; tagging or pushing code will not build artifacts automatically.
 
 Project owner: Gorstaks · https://gorstak.eu · znastidobrostoje@gmail.com
