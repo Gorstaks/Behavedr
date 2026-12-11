@@ -71,7 +71,7 @@ dotnet publish src/Behavedr.Agent/Behavedr.Agent.csproj -c Release -r win-x64 --
 
 ## License
 
-This software is provided under the terms specified in the repository license file. If no license file is present, all rights are reserved by CroatiaSecurity.
+This software is provided under the terms specified in the repository license file. If no license file is present, all rights are reserved by Gorstaks.
 
 ## Legal
 
@@ -79,7 +79,7 @@ THIS SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPL
 
 **Behavedr is endpoint security software that monitors system activity and may terminate processes or quarantine files based on behavioral analysis.** Deployment and operation of this software is the sole responsibility of the operator. The operator must ensure compliance with all applicable laws, regulations, and organizational policies governing endpoint monitoring, data collection, and automated response actions in their jurisdiction.
 
-CroatiaSecurity is not responsible for:
+Gorstaks is not responsible for:
 - Data loss resulting from automated response actions (process termination, file quarantine)
 - System instability caused by interaction with other security software
 - False positive detections leading to disruption of legitimate processes
@@ -89,4 +89,13 @@ By installing or running this software, the operator acknowledges these terms an
 
 ---
 
-Copyright (c) 2026 CroatiaSecurity. All rights reserved.
+Copyright (c) 2026 Gorstaks. All rights reserved.
+
+## Release and build dependencies
+
+- **Dependencies:** .NET SDK 10.0 and the locked NuGet dependencies (`packages.lock.json`). GitHub Actions builds Windows x64, Linux x64 and macOS ARM64 desktop artifacts and runs the test project. The Android AAB workflow additionally needs its configured Android SDK/JDK. Signing credentials are optional for unsigned artifacts.
+- **Version:** set the release version in `Directory.Build.props` and use a matching `v<MAJOR.MINOR.PATCH>` tag.
+- **Build:** run `installer/build.ps1` from PowerShell on Windows for desktop packaging; use the platform workflows for Linux/macOS packages. Restore must use locked mode.
+- **Publish manually:** build each target platform, then authenticate `gh` with `gh auth login` and create the release with `gh release create v<VERSION> <artifact paths...> --title "Behavedr <VERSION>" --generate-notes`. You can also create the matching tag/release in GitHub and upload the artifacts there. The GitHub Actions workflows were removed; tagging or pushing code will not build artifacts automatically.
+
+Project owner: Gorstaks · https://gorstak.eu · znastidobrostoje@gmail.com
