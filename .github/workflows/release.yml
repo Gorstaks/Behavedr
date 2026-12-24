@@ -477,6 +477,7 @@ jobs:
             fi
           )
         fi
+        cp release-assets/SHA256SUMS release-assets/SHA256SUMS.txt
         echo "---- SHA256SUMS ----"
         cat release-assets/SHA256SUMS
 
