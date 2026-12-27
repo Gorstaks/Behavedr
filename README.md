@@ -4,6 +4,20 @@ Behavedr watches activity on a device and scores behavior that might indicate an
 
 Start on a test device. Check which sensors actually collect events and what actions are enabled before deploying more widely. Operating system permissions, certificates and entitlements affect coverage. See [platform activation requirements](docs/EPICS_STATUS.md) and [release instructions](docs/RELEASE.md).
 
+## Install
+
+Download the latest version from [GitHub Releases](https://github.com/Gorstaks/Behavedr/releases/latest), or install it with a package manager.
+
+```powershell
+# Scoop
+scoop bucket add gorstaks https://github.com/Gorstaks/scoop-bucket
+scoop install gorstaks/behavedr
+```
+
+The Scoop package is the portable build. It does not register the Behavedr service. Use the installer from GitHub Releases for the full setup.
+
+Update with `scoop update gorstaks/behavedr`.
+
 ## Platforms
 
 | Platform | Status |
