@@ -1,24 +1,20 @@
 # Behavedr
 
-Behavioral endpoint detection and response agent. Monitors process activity, network connections, and system integrity in real time. Produces scored detections and executes configurable response actions.
+Behavedr watches activity on a device and scores behavior that might indicate an attack. Depending on your configuration, it can act on a detection. A false alarm can interrupt real work or disconnect a machine.
 
-**Current version: 0.4.5**
-
-Versioning: current product line is **0.4.x**. Prefer patch bumps for incremental work; use a **minor** when cumulative capability advances the line. See [docs/RELEASE.md](docs/RELEASE.md) 0.
-
-**Platform epics (0.4.0):** in-repo implementation is complete. Field activation (eBPF object, ES entitlement, SE product, paid certs) is documented in [docs/EPICS_STATUS.md](docs/EPICS_STATUS.md).
+Start on a test device. Check which sensors actually collect events and what actions are enabled before deploying more widely. Operating system permissions, certificates and entitlements affect coverage. See [platform activation requirements](docs/EPICS_STATUS.md) and [release instructions](docs/RELEASE.md).
 
 ## Platforms
 
 | Platform | Status |
 |----------|--------|
-| Windows (x64) | Production - ETW detection, BYOVD, WFP isolation (+ advfirewall fallback) |
-| Linux (x64) | Production - cn_proc, fanotify, **eBPF suite** (exec/file/net depth), nftables, hardened systemd |
-| macOS (ARM64) | Production - kqueue + **EndpointSecurity** (NOTIFY; optional AUTH), VNODE, codesign, pf/route |
-| Android | Production - detect/respond, VPN isolate, Play Integrity fail-closed option, Device Owner |
+| Windows (x64) | ETW detection, BYOVD, WFP isolation (+ advfirewall fallback) |
+| Linux (x64) | cn_proc, fanotify, **eBPF suite** (exec/file/net depth), nftables, hardened systemd |
+| macOS (ARM64) | kqueue + **EndpointSecurity** (NOTIFY; optional AUTH), VNODE, codesign, pf/route |
+| Android | detect/respond, VPN isolate, Play Integrity fail-closed option, Device Owner |
 | iOS | **Not a SKU** - Apple sandbox cannot host device EDR; use MDM for phones. See [docs/IOS.md](docs/IOS.md). |
 
-"Production" means the platform is intended for operational deployment **within the limits of a userland agent**. It does not mean kernel omnipotence, notarized Apple distribution, or that every release is Authenticode-signed. Release trust details: [docs/SUPPLY_CHAIN.md](docs/SUPPLY_CHAIN.md).
+These features depend on OS permissions, configuration and available platform services. Test each response on your target system.
 
 Default response mode is **AlertOnly**. Enable Active response only after understanding process kill, quarantine, and isolation side effects.
 
