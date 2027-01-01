@@ -6,17 +6,29 @@ Start on a test device. Check which sensors actually collect events and what act
 
 ## Install
 
-Download the latest version from [GitHub Releases](https://github.com/Gorstaks/Behavedr/releases/latest), or install it with a package manager.
+Download the latest version from [GitHub Releases](https://github.com/Gorstaks/Behavedr/releases/latest).
+
+Choose one installation method in PowerShell. Add the Gorstaks bucket once per Windows account, then run the install command.
+
+**WinGet**
 
 ```powershell
-# Scoop
+winget install --id Gorstaks.Behavedr --exact --source winget
+```
+
+**Scoop**
+
+```powershell
 scoop bucket add gorstaks https://github.com/Gorstaks/scoop-bucket
 scoop install gorstaks/behavedr
 ```
 
-The Scoop package is the portable build. It does not register the Behavedr service. Use the installer from GitHub Releases for the full setup.
+Use the same manager for updates.
 
-Update with `scoop update gorstaks/behavedr`.
+- `winget upgrade --id Gorstaks.Behavedr --exact --source winget`
+- `scoop update gorstaks/behavedr`
+
+The Scoop package is the portable build. It does not register the Behavedr service. Use the installer from GitHub Releases for the full setup.
 
 ## Platforms
 
